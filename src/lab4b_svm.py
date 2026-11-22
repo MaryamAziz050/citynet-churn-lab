@@ -27,17 +27,18 @@ def test(name, prep, model):
 
 # Part 1: compare
 # TODO before running: guess which line takes the longest, and why
-test("SVM linear", make_preprocess(), SVC(kernel="____", class_weight="balanced"))
+test("SVM linear", make_preprocess(), SVC(kernel="linear", class_weight="balanced"))
 test("SVM linear, no scaling", no_scaling(), SVC(kernel="linear", class_weight="balanced"))
 
 # Part 2: use it like Lab 5
 pipe = Pipeline([("prep", make_preprocess()), ("model", SVC(kernel="linear", class_weight="balanced"))])
-pipe.____(X_train, y_train)
+pipe.fit(X_train, y_train)
 score = pipe.decision_function(X_val)
-top = np.argsort(-score)[:____]
+top = np.argsort(-score)[:100]
 print("top-100 churners:", y_val.to_numpy()[top].sum(), "| random 100 would find about", round(100 * y_val.mean()))
 
 # Part 3: which columns push a customer towards leaving?
 w = pd.Series(pipe[-1].coef_[0], index=pipe[0].get_feature_names_out())
 print("push to LEAVE:", w.nlargest(3).round(2).to_dict())
 print("push to STAY: ", w.nsmallest(3).round(2).to_dict())
+   
