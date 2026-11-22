@@ -14,3 +14,20 @@ print(churners.groupby("caught")[["tenure_months", "outage_hours_90d"]].mean().r
 print(churners.groupby("region")["caught"].mean().round(2).to_dict())
 print("TEST PR-AUC, run once at the end:",
       round(average_precision_score(y_test, pipe.predict_proba(X_test)[:, 1]), 3))
+
+
+'''
+Who the model misses: Long-term customers (avg. 43.2 months tenure) 
+with low recent outages (avg. 6.1 hours in 90 days) who leave quietly 
+without obvious issues.
+
+Why: The model relies heavily on tenure_months, auto_pay, 
+support_calls_90d, and paid_late_last_bill, so older customers 
+without red flags look "safe."
+
+Fairness across regions: Not fully fair — East has the 
+lowest recall (0.50, missing half of its churners), 
+while Central (0.76), North (0.73), West (0.71), and South (0.68) perform 
+much better.
+
+Overall score: Test PR-AUC is 0.361.'''
