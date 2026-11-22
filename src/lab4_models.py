@@ -9,7 +9,7 @@ from common import load_split
 from lab3_pipeline import make_preprocess
 X_train, X_val, X_test, y_train, y_val, y_test = load_split()
 candidates = {
-    "baseline": DummyClassifier(strategy="____"),
+    "baseline": DummyClassifier(strategy="most_frequent"),
     "logistic": LogisticRegression(max_iter=1000, class_weight="balanced"),
     "forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=5,
                                      class_weight="balanced", random_state=42)}

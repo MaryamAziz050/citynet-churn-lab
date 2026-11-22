@@ -1,5 +1,9 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
+'''
+NUM = ["monthly_bill", "tenure_months", "support_calls_90d", "outage_hours_90d", "age","cancel_request_logged"]
+Added cancel_request_logged to NUM, increasing PR-AUC to 0.909. This indicates potential data leakage, so I removed the feature to ensure realistic model evaluation.
+'''
 NUM = ["monthly_bill", "tenure_months", "support_calls_90d", "outage_hours_90d", "age"]
 CAT = ["region", "plan", "tv_bundle", "payment_method", "auto_pay", "paid_late_last_bill"]
 def load_split():
